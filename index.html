@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sorry Card</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#1b0b2e;
+      --a:#ff4d6d;
+      --b:#7c3aed;
+      --c:#22c55e;
+      --text:#eaf0ff;
+      --muted:rgba(234,240,255,.75);
+      --card:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.12);
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(124,58,237,.55), transparent 60%),
+        radial-gradient(900px 500px at 85% 25%, rgba(255,77,109,.50), transparent 60%),
+        radial-gradient(900px 500px at 50% 90%, rgba(34,197,94,.22), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+    .grain{
+      position:fixed; inset:-40%;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+      transform:rotate(8deg);
+      opacity:.25;
+      pointer-events:none;
+      mix-blend-mode:overlay;
+    }
+    .wrap{
+      width:min(560px, 92vw);
+      padding:22px;
+      border:1px solid var(--stroke);
+      background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.05));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+      position:relative;
+    }
+    .tag{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:7px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--a); box-shadow:0 0 18px rgba(255,77,109,.8)}
+    h1{
+      margin:14px 0 6px;
+      font-size: clamp(22px, 3.8vw, 34px);
+      letter-spacing:.2px;
+      line-height:1.15;
+    }
+    p{margin:0 0 16px; color:var(--muted); line-height:1.55}
+    .card{
+      margin-top:14px;
+      padding:18px;
+      border-radius:18px;
+      background:var(--card);
+      border:1px solid var(--stroke);
+    }
+    .q{
+      font-weight:700;
+      margin:0 0 10px;
+    }
+    .btns{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    button{
+      cursor:pointer;
+      border:0;
+      border-radius:16px;
+      padding:14px 14px;
+      font-size:15px;
+      font-weight:700;
+      color:var(--text);
+      transition: transform .08s ease, filter .2s ease, opacity .2s ease;
+      box-shadow: 0 14px 30px rgba(0,0,0,.25);
+    }
+    button:active{transform: scale(.98)}
+    .ok{
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(16,185,129,.75));
+    }
+    .angry{
+      background: linear-gradient(135deg, rgba(255,77,109,.95), rgba(124,58,237,.75));
+    }
+    .small{
+      margin-top:12px;
+      font-size:13px;
+      color:rgba(234,240,255,.7);
+    }
+    .result{
+      margin-top:14px;
+      padding:16px;
+      border-radius:16px;
+      border:1px dashed rgba(255,255,255,.22);
+      display:none;
+      animation: pop .25s ease-out;
+    }
+    @keyframes pop {from{transform:scale(.98); opacity:.6} to{transform:scale(1); opacity:1}}
+    .heart{
+      display:inline-block;
+      animation: beat .9s infinite;
+      transform-origin:center;
+      filter: drop-shadow(0 10px 18px rgba(255,77,109,.35));
+    }
+    @keyframes beat {0%,100%{transform:scale(1)} 50%{transform:scale(1.18)}}
+    .cta{
+      margin-top:10px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .pill{
+      padding:10px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      color:rgba(234,240,255,.85);
+      font-size:13px;
+      user-select:none;
+    }
+    .footer{
+      margin-top:16px;
+      opacity:.6;
+      font-size:12px;
+      text-align:center;
+    }
+    .spark{
+      position:absolute; inset:auto auto 14px 14px;
+      width:70px; height:70px;
+      background: radial-gradient(circle, rgba(255,255,255,.25), transparent 60%);
+      filter: blur(2px);
+      border-radius: 50%;
+      opacity:.55;
+      pointer-events:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <div class="wrap">
+    <div class="spark"></div>
+
+    <div class="tag"><span class="dot"></span> just a cute card</div>
+    <h1>একটু শুনবে? <span class="heart">💗</span></h1>
+    <p>
+      আমি জানি তোমার মুড খারাপ হতে পারে—তাই একটা ছোট্ট প্রশ্ন।
+      নিচে যে অপশনটা ঠিক, সেই নাম্বারটা চাপো 🙂
+    </p>
+
+    <div class="card">
+      <div class="q">তুমি কি এখন রাগ করেছো?</div>
+      <div class="btns">
+        <button class="ok" id="btn1">1 চাপো — রাগ নাই 😌</button>
+        <button class="angry" id="btn2">2 চাপো — রাগ আছে 😠</button>
+      </div>
+      
+      <div class="result" id="res"></div>
+
+      <div class="cta" id="cta" style="display:none;">
+        <div class="pill" id="copyText">📩 “Sorry…” কপি করো</div>
+        <div class="pill">📸 Screenshot দিয়ে পাঠাও</div>
+        <div class="pill">📞 2 মিনিট কথা বলি?</div>
+      </div>
+    </div>
+
+    <div class="footer">Made with ❤ (offline HTML)</div>
+  </div>
+
+  <script>
+    const res = document.getElementById("res");
+    const cta = document.getElementById("cta");
+    const copyText = document.getElementById("copyText");
+
+    const sorryMsg =
+`আমি সত্যি দুঃখিত…
+তোমার মন খারাপ করানো আমার intention ছিল না।
+তুমি চাইলে আমি শুধু তোমাকে শুনবো—কোনো ঝগড়া না। 💗`;
+
+    function show(html){
+      res.style.display = "block";
+      res.innerHTML = html;
+      cta.style.display = "flex";
+    }
+
+    document.getElementById("btn1").addEventListener("click", () => {
+      show(`<b>ইয়েস! 😌</b><br><br>তাহলে আজকে একটা হাসি দাও প্লিজ 🙂<br>আর একটা virtual hug নাও 🫂`);
+    });
+
+    document.getElementById("btn2").addEventListener("click", () => {
+      show(`<b>Sorry… 😔</b><br><br><pre style="margin:10px 0 0;white-space:pre-wrap;font-family:inherit;color:rgba(234,240,255,.9)">${sorryMsg}</pre>`);
+    });
+
+    copyText.addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(sorryMsg);
+        copyText.textContent = "✅ কপি হয়েছে!";
+        setTimeout(()=> copyText.textContent = "📩 “Sorry…” কপি করো", 1400);
+      }catch(e){
+        alert("Copy কাজ করছে না—manual copy করো 🙂");
+      }
+    });
+  </script>
+</body>
+</html>
